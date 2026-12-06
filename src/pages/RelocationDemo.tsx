@@ -77,7 +77,7 @@ export default function RelocationDemo({ onTry }: { onTry: () => void }) {
       <div className="mx-auto max-w-5xl">
         <header className="flex items-center justify-between border-b border-brand-border pb-5">
           <a href="/" className="font-semibold tracking-tight">Persona Credit</a>
-          <a href="mailto:support@persona.credit?subject=Relocation%20pilot" className="text-sm underline underline-offset-4">Discuss a pilot</a>
+          <a href="mailto:support@persona.credit?subject=Relocation%20pilot" className="text-sm underline underline-offset-4">Ask about the first report</a>
         </header>
         <main className="py-12 md:py-20">
           <p className="text-xs font-bold uppercase tracking-widest text-brand-blue">For U.S. relocation teams</p>
@@ -86,7 +86,7 @@ export default function RelocationDemo({ onTry }: { onTry: () => void }) {
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#income-example" className="rounded-xl border border-brand-border bg-white px-5 py-3 font-semibold">See how deposits are classified</a>
             <button type="button" onClick={() => download('report')} className="rounded-xl bg-brand-dark px-5 py-3 font-semibold text-white">Download sample report (PDF)</button>
-            <button type="button" onClick={onTry} className="rounded-xl border border-brand-border bg-white px-5 py-3 font-semibold">Open the live report builder</button>
+            <button type="button" onClick={onTry} className="rounded-xl border border-brand-border bg-white px-5 py-3 font-semibold">Create your first report free</button>
           </div>
           <p role="status" className="mt-3 min-h-5 text-sm">{notice}</p>
           <section id="income-example" aria-labelledby="income-example-heading" className="mt-6 scroll-mt-6 rounded-2xl border border-brand-border bg-white p-6">
@@ -124,9 +124,9 @@ export default function RelocationDemo({ onTry }: { onTry: () => void }) {
             </section>
           </div>
           <section className="mt-7 rounded-2xl border border-brand-border bg-white p-6">
-            <h2 className="text-2xl font-semibold">Evaluate the workflow before you roll it out</h2>
-            <p className="mt-3 max-w-2xl text-brand-gray">The live builder is separate from this demo. It requires an account, identity documentation, and bank statements from the country of origin. If your team wants to evaluate the workflow without using client records, email us to discuss options. We’ll agree on scope and pricing before any paid work.</p>
-            <a className="mt-4 inline-block font-semibold underline underline-offset-4" href="mailto:support@persona.credit?subject=Relocation%20pilot">Email Persona Credit about a pilot</a>
+            <h2 className="text-2xl font-semibold">See a full report before paying for a pilot</h2>
+            <p className="mt-3 max-w-2xl text-brand-gray">Your first report in the live builder is free, no card required. It requires an account, an identity document, and bank statements from the country of origin. The fictional examples above do not require any uploads. If your team wants to discuss a trial without using client records, email us without attachments. We’ll discuss a paid pilot only after you’ve seen a full report and want to go further.</p>
+            <a className="mt-4 inline-block font-semibold underline underline-offset-4" href="mailto:support@persona.credit?subject=Relocation%20pilot">Email Persona Credit about the free first report</a>
           </section>
           <p className="mt-7 max-w-2xl text-sm text-brand-gray">Not a U.S. credit report, tenant screening tool, or approval decision. Recipients decide which documents they accept. Please do not send real financial records to request a pilot.</p>
         </main>
