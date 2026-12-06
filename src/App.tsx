@@ -31,6 +31,7 @@ import ProviderDashboardPage from './pages/provider/ProviderDashboardPage';
 import HelpCenterPage from './pages/HelpCenterPage';
 import PartnerDashboard from './pages/PartnerDashboard';
 import PartnerLanding from './pages/PartnerLanding';
+import RelocationDemo from './pages/RelocationDemo';
 import PublicInfoPage from './pages/PublicInfoPage';
 import PricingPage from './pages/PricingPage';
 import ReportViewerPage from './pages/ReportViewerPage';
@@ -136,7 +137,7 @@ const App: React.FC = () => {
     const [userSession, setUserSession] = useState<string | null>(null);
     const [userProfile, setUserProfile] = useState<UserDossier | null>(null);
     const [currentProviderUser, setCurrentProviderUser] = useState<ProviderUser | null>(null);
-    type View = 'landing' | 'auth' | 'form' | 'dashboard' | 'providerOnboarding' | 'providerDashboard' | 'helpCenter' | 'report' | 'partner' | 'partnerLanding' | 'pricing' | 'privacy' | 'terms' | 'howItWorks' | 'whatYouGet' | 'security';
+    type View = 'landing' | 'auth' | 'form' | 'dashboard' | 'providerOnboarding' | 'providerDashboard' | 'helpCenter' | 'report' | 'partner' | 'partnerLanding' | 'relocationDemo' | 'pricing' | 'privacy' | 'terms' | 'howItWorks' | 'whatYouGet' | 'security';
     const [view, setView] = useState<View>('landing');
     const [isInitializing, setIsInitializing] = useState(true);
     const [isPaid, setIsPaid] = useState(true); // MVP: all features open
@@ -263,6 +264,7 @@ const App: React.FC = () => {
                 console.error('App initialization error (non-fatal):', err);
             })
             .finally(() => {
+                if (/^\/for-relocation\/?$/.test(window.location.pathname)) setView('relocationDemo');
                 setIsInitializing(false);
             });
     }, []);
@@ -2755,6 +2757,14 @@ const App: React.FC = () => {
             setView('auth');
         }
     };
+
+    if (view === 'relocationDemo') {
+        return <RelocationDemo onTry={() => {
+            window.history.replaceState({}, '', '/');
+            setView('landing');
+            void handleStartNewApplication();
+        }} />;
+    }
 
     if (view === 'landing') {
         return <>
