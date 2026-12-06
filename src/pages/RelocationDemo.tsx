@@ -6,6 +6,54 @@ const files = {
   employment: 'Persona-Credit-Trial-Employment-Record.pdf',
 } as const;
 
+// Frozen output of runIncomeEngine in api/extract-document.ts (two-month fixture,
+// captured at production commit 75b93b1). No browser requests or real records.
+const exampleRows = [
+  {
+    "date": "2026-10-05",
+    "description": "Monthly payroll",
+    "counterparty": "Example Studio Ltd",
+    "amount": 3000,
+    "status": "Counted",
+    "note": "Monthly payroll"
+  },
+  {
+    "date": "2026-10-16",
+    "description": "Transfer between own accounts",
+    "counterparty": "Own account",
+    "amount": 1600,
+    "status": "Excluded",
+    "note": "Transfer between the same person’s accounts"
+  },
+  {
+    "date": "2026-10-31",
+    "description": "Interest paid",
+    "counterparty": "Example Bank",
+    "amount": 20,
+    "status": "Excluded",
+    "note": "Bank interest, not pay"
+  },
+  {
+    "date": "2026-11-05",
+    "description": "Monthly payroll",
+    "counterparty": "Example Studio Ltd",
+    "amount": 3000,
+    "status": "Counted",
+    "note": "Monthly payroll"
+  },
+  {
+    "date": "2026-11-18",
+    "description": "Monthly payroll payment reversal",
+    "counterparty": "Example Studio Ltd",
+    "amount": 350,
+    "status": "Needs review",
+    "note": "Payroll and reversal signals conflict; check the source"
+  }
+];
+const fixtureMonthlyIncome = 3000;
+const fixtureTotalInflow = 7970;
+const demoAmount = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 0 });
+
 export default function RelocationDemo({ onTry }: { onTry: () => void }) {
   const [notice, setNotice] = useState('');
   const download = async (kind: keyof typeof files) => {
@@ -36,10 +84,29 @@ export default function RelocationDemo({ onTry }: { onTry: () => void }) {
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-6xl">Help newcomers explain the finances they bring with them.</h1>
           <p className="mt-5 max-w-2xl text-lg text-brand-gray">Persona Credit turns overseas bank statements and pay records into one readable report. Clients review it and decide whether to share it. Start with a fictional case, without uploading any documents.</p>
           <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#income-example" className="rounded-xl border border-brand-border bg-white px-5 py-3 font-semibold">See how deposits are classified</a>
             <button type="button" onClick={() => download('report')} className="rounded-xl bg-brand-dark px-5 py-3 font-semibold text-white">Download sample report (PDF)</button>
             <button type="button" onClick={onTry} className="rounded-xl border border-brand-border bg-white px-5 py-3 font-semibold">Open the live report builder</button>
           </div>
           <p role="status" className="mt-3 min-h-5 text-sm">{notice}</p>
+          <section id="income-example" aria-labelledby="income-example-heading" className="mt-6 scroll-mt-6 rounded-2xl border border-brand-border bg-white p-6">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-blue">Interactive example · Fictional data</p>
+            <h2 id="income-example-heading" className="mt-2 text-2xl font-semibold">Not every deposit is income</h2>
+            <p className="mt-3 max-w-2xl text-brand-gray">A newcomer’s two-month statement shows CAD {demoAmount.format(fixtureTotalInflow)} in deposits. How much was regular monthly pay?</p>
+            <details className="mt-4 rounded-xl border border-brand-border p-4">
+              <summary className="cursor-pointer font-semibold">Reveal the income breakdown</summary>
+              <p className="mt-4 text-lg font-semibold">CAD {demoAmount.format(fixtureMonthlyIncome)} per month counted as payroll</p>
+              <ul className="mt-3 divide-y divide-brand-border text-sm">
+                {exampleRows.map(row => (
+                  <li key={row.date} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto]">
+                    <span><strong>{row.status}:</strong> {row.note}<span className="block text-brand-gray">{row.date} · {row.counterparty} · {row.description}</span></span>
+                    <span className="font-semibold">CAD {demoAmount.format(row.amount)}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <p className="mt-3 max-w-2xl text-sm text-brand-gray">Recorded output from Persona Credit’s income classification on five pre-entered fictional rows. It does not test document extraction, identity, or the full report. No account or upload needed.</p>
+          </section>
           <div className="mt-7 grid gap-4 md:grid-cols-2">
             <section className="rounded-2xl border border-brand-border bg-white p-6">
               <p className="text-xs font-bold uppercase tracking-widest text-brand-blue">01 · Read</p>
